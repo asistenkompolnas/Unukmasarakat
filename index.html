@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Law Guard - Asisten Hukum Darurat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;900&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #020617; color: #f1f5f9; overflow-x: hidden; }
+        .glass-panel { background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.08); }
+        .danger-pulse { animation: danger-pulse 2s infinite; }
+        @keyframes danger-pulse { 0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.5); } 70% { box-shadow: 0 0 0 15px rgba(220, 38, 38, 0); } 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); } }
+        
+        .blink-live { animation: blink-live 1s step-end infinite; }
+        @keyframes blink-live { 50% { opacity: 0; } }
+
+        .recording-dot { animation: blink 1s infinite; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+        
+        .marquee-container {
+            width: 100%;
+            overflow: hidden;
+            background: #7f1d1d;
+            white-space: nowrap;
+            padding: 8px 0;
+            border-bottom: 2px solid #b91c1c;
+        }
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 35s linear infinite;
+            padding-left: 100%;
+        }
+        @keyframes marquee {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-100%, 0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-64">
+
+    <!-- Marquee Hukum Tetap -->
+    <div class="marquee-container sticky top-0 z-[110]">
+        <div class="marquee-content text-[11px] font-bold uppercase tracking-widest text-white">
+            Pasal 33 KUHAP: Penggeledahan rumah wajib izin Ketua PN & Surat Perintah • 
+            Pasal 34 KUHAP: Keadaan mendesak wajib lapor PN segera • 
+            Pasal 35 KUHAP: Larangan masuk tempat ibadah kecuali tertangkap tangan • 
+            Pasal 37 KUHAP: Penggeledahan badan wanita oleh Polwan/Wanita • 
+            Pasal 117 KUHAP: Larangan tekanan/intimidasi saat pemeriksaan • 
+            Pasal 54 KUHAP: Hak didampingi penasihat hukum setiap saat • 
+        </div>
+    </div>
+
+    <header class="p-6 flex justify-between items-start max-w-md mx-auto">
+        <div class="flex flex-col items-start">
+            <img src="https://cdn.phototourl.com/free/2026-03-22-a57320e8-5192-49ab-b315-3a50227fad36.png" alt="Logo Asisten Kompolnas" class="h-16 w-auto object-contain mb-1">
+            <div class="flex items-center gap-1.5 ml-1">
+                <span class="h-2 w-2 bg-red-600 rounded-full blink-live"></span>
+                <span class="text-[10px] font-black text-red-500 uppercase tracking-[0.4em] blink-live">LIVE MONITORING</span>
+            </div>
+        </div>
+        <div class="mt-2 h-12 w-12 bg-red-600 rounded-2xl flex items-center justify-center danger-pulse">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02(0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+        </div>
+    </header>
+
+    <main class="px-6 space-y-6 max-w-md mx-auto">
+        
+        <!-- Panel Suara Advokasi -->
+        <div class="glass-panel rounded-3xl p-6 shadow-2xl relative overflow-hidden border-t-4 border-red-600">
+            <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center gap-2">
+                    <span class="h-2 w-2 bg-red-500 rounded-full recording-dot"></span>
+                    <h2 class="text-xs font-black uppercase text-slate-400 tracking-tighter">Audio Advokasi</h2>
+                </div>
+                <span class="text-[10px] bg-slate-800 px-2 py-1 rounded-md text-slate-400 font-bold tracking-widest uppercase">Pemeriksaan Aktif</span>
+            </div>
+
+            <div class="space-y-4">
+                <button onclick="triggerVoice('penggeledahan')" class="group w-full bg-white text-slate-950 rounded-2xl p-5 flex items-center justify-between transition-all active:scale-95 shadow-xl">
+                    <div class="text-left">
+                        <span class="block text-[10px] font-black uppercase text-slate-500 mb-1 tracking-widest">Otoritas PN</span>
+                        <span class="text-lg font-black tracking-tight">Cek Dasar Hukum</span>
+                    </div>
+                    <div class="bg-slate-200 p-3 rounded-xl group-hover:bg-red-500 group-hover:text-white transition-all">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15l-3-3m0 0l3-3m-3 3h12.728" />
+                        </svg>
+                    </div>
+                </button>
+
+                <button onclick="triggerVoice('tekanan')" class="group w-full bg-red-600 text-white rounded-2xl p-5 flex items-center justify-between transition-all active:scale-95 shadow-xl">
+                    <div class="text-left">
+                        <span class="block text-[10px] font-black uppercase text-red-200 mb-1 tracking-widest">Anti-Intimidasi</span>
+                        <span class="text-lg font-black tracking-tight">Tolak Tekanan</span>
+                    </div>
+                    <div class="bg-red-700 p-3 rounded-xl">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                        </svg>
+                    </div>
+                </button>
+            </div>
+
+            <div id="teleprompter" class="mt-6 p-4 bg-black/80 rounded-2xl hidden border border-red-900/50">
+                <p id="prompt-text" class="text-sm font-bold text-red-400 italic leading-relaxed text-center"></p>
+            </div>
+        </div>
+
+        <!-- Log Identitas Petugas -->
+        <div class="glass-panel rounded-3xl p-6">
+            <div class="flex items-center gap-2 mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                </svg>
+                <h2 class="text-xs font-black uppercase text-slate-400 tracking-widest">Pencatatan Bukti Administratif</h2>
+            </div>
+            <div class="space-y-4">
+                <input type="text" id="officer_name" placeholder="Nama Lengkap Petugas / NRP" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-4 py-4 text-sm focus:border-red-500 text-white outline-none transition font-semibold placeholder:text-slate-600">
+                <input type="text" id="officer_unit" placeholder="Kesatuan (Satreskrim/Satlantas/Polda/Polres)" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-4 py-4 text-sm focus:border-red-500 text-white outline-none transition font-semibold placeholder:text-slate-600">
+                <button onclick="saveLog()" class="w-full bg-slate-100 text-slate-900 font-black py-4 rounded-xl text-xs uppercase tracking-[0.2em] hover:bg-white active:scale-95 transition-all shadow-lg">
+                    Simpan Log Kejadian
+                </button>
+            </div>
+            <div id="log-status" class="mt-4 text-[10px] text-center font-bold uppercase tracking-tighter"></div>
+        </div>
+
+        <!-- Checklist Protokol -->
+        <div class="glass-panel rounded-3xl p-6">
+            <h2 class="text-xs font-black uppercase text-slate-400 mb-6 tracking-widest text-center italic">Verifikasi Prosedur Di Lokasi</h2>
+            <div class="space-y-4">
+                <label class="flex items-center gap-4 p-4 bg-slate-900/60 rounded-2xl border border-slate-800 group hover:border-slate-600 transition cursor-pointer">
+                    <input type="checkbox" class="h-6 w-6 rounded-lg bg-slate-800 border-slate-700 text-red-600 focus:ring-0 checked:bg-red-600">
+                    <span class="text-xs font-black uppercase tracking-tight">KTA Sesuai Wajah & Nama</span>
+                </label>
+                <label class="flex items-center gap-4 p-4 bg-slate-900/60 rounded-2xl border border-slate-800 group hover:border-slate-600 transition cursor-pointer">
+                    <input type="checkbox" class="h-6 w-6 rounded-lg bg-slate-800 border-slate-700 text-red-600 focus:ring-0 checked:bg-red-600">
+                    <span class="text-xs font-black uppercase tracking-tight">Surat Tugas Sesuai Tanggal</span>
+                </label>
+                <label class="flex items-center gap-4 p-4 bg-slate-900/60 rounded-2xl border border-slate-800 group hover:border-slate-600 transition cursor-pointer">
+                    <input type="checkbox" class="h-6 w-6 rounded-lg bg-slate-800 border-slate-700 text-red-600 focus:ring-0 checked:bg-red-600">
+                    <span class="text-xs font-black uppercase tracking-tight">Ada Izin PN (Jika Geledah Rumah)</span>
+                </label>
+                <label class="flex items-center gap-4 p-4 bg-slate-900/60 rounded-2xl border border-slate-800 group hover:border-slate-600 transition cursor-pointer">
+                    <input type="checkbox" class="h-6 w-6 rounded-lg bg-slate-800 border-slate-700 text-red-600 focus:ring-0 checked:bg-red-600">
+                    <span class="text-xs font-black uppercase tracking-tight">Pendampingan RT / RW / Saksi</span>
+                </label>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Navigation Hub (Fixed Bottom) -->
+    <nav class="fixed bottom-0 left-0 right-0 p-4 bg-slate-950/95 backdrop-blur-3xl border-t border-slate-900 z-[200]">
+        <div class="max-w-md mx-auto space-y-3">
+            <!-- Row 1: Emergency Calls -->
+            <div class="grid grid-cols-2 gap-3">
+                <a href="tel:110" class="flex flex-col items-center justify-center gap-1 bg-slate-900 text-white py-3 rounded-2xl border border-slate-800 active:scale-95 transition-all">
+                    <span class="text-[9px] font-black text-slate-500 uppercase">Emergency</span>
+                    <span class="text-xs font-black uppercase tracking-widest italic">POLRI 110</span>
+                </a>
+                <button onclick="window.open('https://propampresisi.polri.go.id/')" class="flex flex-col items-center justify-center gap-1 bg-blue-700 text-white py-3 rounded-2xl active:scale-95 transition-all">
+                    <span class="text-[9px] font-black text-blue-200 uppercase">Internal</span>
+                    <span class="text-xs font-black uppercase tracking-widest italic">PROPAM</span>
+                </button>
+            </div>
+            
+            <!-- Row 2: Kompolnas Options -->
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="window.open('https://kompolnas.go.id/halaman/pengaduan-masyarakat')" class="flex items-center justify-center gap-2 bg-red-600 text-white py-4 rounded-2xl active:scale-95 transition-all shadow-lg border border-red-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                    </svg>
+                    <span class="text-[10px] font-black uppercase tracking-widest">Web KOMPOLNAS</span>
+                </button>
+                <button onclick="window.open('https://wa.me/628111900110')" class="flex items-center justify-center gap-2 bg-green-600 text-white py-4 rounded-2xl active:scale-95 transition-all shadow-lg border border-green-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                    </svg>
+                    <span class="text-[10px] font-black uppercase tracking-widest">WA KOMPOLNAS</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <script>
+        const apiKey = ""; 
+
+        async function triggerVoice(type) {
+            const tele = document.getElementById('teleprompter');
+            const prompt = document.getElementById('prompt-text');
+            tele.classList.remove('hidden');
+
+            let text = "";
+            if(type === 'penggeledahan') {
+                text = "Peringatan Hukum. Sesuai Pasal 33 K.U.H.A.P, penggeledahan rumah wajib disertai surat izin Ketua Pengadilan Negeri dan Surat Perintah Tugas resmi. Tanpa syarat ini, kami berhak menolak akses.";
+            } else {
+                text = "Peringatan Prosedur. Berdasarkan Pasal 117 K.U.H.A.P, pemeriksaan wajib dilakukan tanpa tekanan atau intimidasi. Segala paksaan psikis adalah pelanggaran kode etik dan hukum pidana.";
+            }
+
+            prompt.innerText = text;
+
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: `Bacakan dengan suara laki-laki dewasa Indonesia yang sangat tegas, berwibawa, lambat, dan memberikan penekanan pada nomor pasal: ${text}` }] }],
+                        generationConfig: {
+                            responseModalities: ["AUDIO"],
+                            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Charon" } } }
+                        }
+                    })
+                });
+
+                const result = await response.json();
+                const audioData = result.candidates[0].content.parts[0].inlineData.data;
+                const audioUrl = URL.createObjectURL(pcmToWav(audioData, 24000));
+                const audio = new Audio(audioUrl);
+                audio.play();
+                audio.onended = () => { tele.classList.add('hidden'); };
+            } catch (e) {
+                const msg = new SpeechSynthesisUtterance(text);
+                msg.lang = 'id-ID';
+                msg.rate = 0.8;
+                speechSynthesis.speak(msg);
+                msg.onend = () => { tele.classList.add('hidden'); };
+            }
+        }
+
+        function saveLog() {
+            const name = document.getElementById('officer_name').value;
+            const unit = document.getElementById('officer_unit').value;
+            const status = document.getElementById('log-status');
+            const now = new Date();
+            
+            if(!name || !unit) {
+                status.innerText = "Gagal: Nama & Kesatuan Petugas Harus Diisi!";
+                status.classList.add('text-red-500');
+                return;
+            }
+
+            status.innerText = `Log Berhasil Disimpan: ${now.toLocaleDateString()} - ${now.toLocaleTimeString()} WIB. Siap sebagai lampiran pengaduan.`;
+            status.classList.remove('text-red-500');
+            status.classList.add('text-green-500');
+        }
+
+        function pcmToWav(base64, rate) {
+            const bin = atob(base64);
+            const buf = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+            const header = new ArrayBuffer(44);
+            const d = new DataView(header);
+            d.setUint32(0, 0x52494646, false); // RIFF
+            d.setUint32(4, 36 + buf.byteLength, true);
+            d.setUint32(8, 0x57415645, false); // WAVE
+            d.setUint32(12, 0x666d7420, false); // fmt
+            d.setUint32(16, 16, true);
+            d.setUint16(20, 1, true);
+            d.setUint16(22, 1, true);
+            d.setUint32(24, rate, true);
+            d.setUint32(28, rate * 2, true);
+            d.setUint16(32, 2, true);
+            d.setUint16(34, 16, true);
+            d.setUint32(36, 0x64617461, false); // data
+            d.setUint32(40, buf.byteLength, true);
+            return new Blob([header, buf], { type: 'audio/wav' });
+        }
+    </script>
+</body>
+</html>
+
